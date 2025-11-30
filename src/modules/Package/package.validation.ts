@@ -82,10 +82,7 @@ export const createPackage = z
 
         availability: availabilityZ,
 
-        // activity: z
-        //   .array(z.nativeEnum(Activity))
-        //   .default([])
-        //   .refine((val) => val.length > 0, "At least one activity is required"),
+           activity: z.array(z.string().trim()).min(1, "At least one activity is required"),
 
         adultPrice: priceZ,
         childPrice: priceZ,
