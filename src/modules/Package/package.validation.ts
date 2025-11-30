@@ -1,6 +1,6 @@
 // zod/package.schema.ts
 import { z } from "zod";
-import { Activity } from "./package.interface";
+
 
 /** Simple ObjectId validator (24 hex chars). */
 export const objectIdZ = z
@@ -82,10 +82,10 @@ export const createPackage = z
 
         availability: availabilityZ,
 
-        activity: z
-          .array(z.nativeEnum(Activity))
-          .default([])
-          .refine((val) => val.length > 0, "At least one activity is required"),
+        // activity: z
+        //   .array(z.nativeEnum(Activity))
+        //   .default([])
+        //   .refine((val) => val.length > 0, "At least one activity is required"),
 
         adultPrice: priceZ,
         childPrice: priceZ,
